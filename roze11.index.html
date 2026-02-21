@@ -1,0 +1,497 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رز | اکسسوری مو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFF8F3;
+            --fg: #4A3535;
+            --muted: #8B7355;
+            --accent: #C9A86C;
+            --accent-dark: #B8956A;
+            --card: #FFFFFF;
+            --border: #E8DDD4;
+            --peach: #F5D5C8;
+            --rose: #E8B4B8;
+            --cream: #FDF6EE;
+            --gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        /* Silk texture background */
+        .silk-bg {
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(232, 180, 184, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(245, 213, 200, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(201, 168, 108, 0.08) 0%, transparent 70%),
+                linear-gradient(180deg, var(--cream) 0%, var(--bg) 100%);
+            position: relative;
+        }
+
+        .silk-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 C20 10 40 5 60 15 S80 25 100 20' stroke='%23D4AF3710' fill='none' stroke-width='0.5'/%3E%3Cpath d='M0 30 C25 40 50 35 75 45 S100 50 100 55' stroke='%23E8B4B810' fill='none' stroke-width='0.5'/%3E%3Cpath d='M0 60 C30 70 60 65 90 75 S100 80 100 85' stroke='%23C9A86C10' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Logo styling */
+        .logo-text {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-dark) 0%, var(--gold) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 4px rgba(201, 168, 108, 0.3));
+            letter-spacing: 0.05em;
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: var(--fg);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-dark);
+        }
+
+        /* Product cards */
+        .product-card {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(201, 168, 108, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(201, 168, 108, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--peach) 0%, var(--rose) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='8' fill='%23ffffff20'/%3E%3Ccircle cx='10' cy='10' r='4' fill='%23ffffff15'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ffffff10'/%3E%3C/svg%3E");
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(201, 168, 108, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(201, 168, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-dark);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--accent);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(74, 53, 53, 0.5);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 420px;
+            width: 90%;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 60px rgba(74, 53, 53, 0.2);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Form inputs */
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: var(--cream);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(201, 168, 108, 0.15);
+        }
+
+        /* Social icons */
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--peach) 0%, var(--rose) 100%);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(232, 180, 184, 0.4);
+        }
+
+        /* Decorative elements */
+        .floating-petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, var(--rose) 0%, transparent 70%);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.4;
+            animation: petal-float 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes petal-float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -20px) rotate(90deg); }
+            50% { transform: translate(-20px, -40px) rotate(180deg); }
+            75% { transform: translate(40px, -10px) rotate(270deg); }
+        }
+
+        /* Badge */
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header scroll effect */
+        .header-scrolled {
+            background: rgba(255, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(201, 168, 108, 0.1);
+        }
+
+        /* Hero section */
+        .hero-gradient {
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(245, 213, 200, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(232, 180, 184, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+        }
+
+        /* Price tag */
+        .price-tag {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        /* Tab styles */
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: var(--peach);
+            color: var(--fg);
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            .product-image {
+                height: 220px;
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="silk-bg">
+    <!-- Floating petals -->
+    <div class="floating-petal" style="top: 10%; left: 5%;"></div>
+    <div class="floating-petal" style="top: 30%; right: 10%; animation-delay: -5s;"></div>
+    <div class="floating-petal" style="top: 60%; left: 15%; animation-delay: -10s;"></div>
+    <div class="floating-petal" style="top: 80%; right: 20%; animation-delay: -7s;"></div>
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="logo-text cursor-pointer" onclick="scrollToTop()">رز</div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-2">
+                    <a href="#home" class="nav-link">خانه</a>
+                    <a href="#products" class="nav-link">محصولات</a>
+                    <a href="#about" class="nav-link">درباره ما</a>
+                    <a href="#contact" class="nav-link">تماس با ما</a>
+                </nav>
+
+                <!-- Account Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('login')" class="btn-secondary hidden sm:block">ورود</button>
+                    <button onclick="openModal('register')" class="btn-primary">حساب کاربری</button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12h18M3 6h18M3 18h18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <nav id="mobileMenu" class="md:hidden overflow-hidden transition-all duration-300" style="max-height: 0;">
+                <div class="py-4 flex flex-col gap-2">
+                    <a href="#home" class="nav-link block">خانه</a>
+                    <a href="#products" class="nav-link block">محصولات</a>
+                    <a href="#about" class="nav-link block">درباره ما</a>
+                    <a href="#contact" class="nav-link block">تماس با ما</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center hero-gradient pt-20">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <p class="text-lg mb-4" style="color: var(--muted);">به دنیای زیبایی خوش آمدید</p>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight" style="color: var(--fg);">
+                        اکسسوری مو با
+                        <span style="color: var(--accent-dark);">طراحی منحصر به فرد</span>
+                    </h1>
+                    <p class="text-lg mb-8" style="color: var(--muted);">
+                        مجموعه‌ای از زیباترین کش مو، کلیپس و گیره‌های تزئینی با کیفیت عالی برای خانم‌ها و کودکان
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="btn-primary">مشاهده محصولات</a>
+                        <a href="#contact" class="btn-secondary">تماس با ما</a>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="relative">
+                        <div class="w-full h-96 rounded-3xl overflow-hidden shadow-2xl" style="background: linear-gradient(135deg, var(--peach) 0%, var(--rose) 50%, var(--cream) 100%);">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg width="200" height="200" viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="35" stroke="rgba(212, 175, 55, 0.3)" stroke-width="2"/>
+                                    <circle cx="50" cy="50" r="25" stroke="rgba(201, 168, 108, 0.4)" stroke-width="1.5"/>
+                                    <path d="M50 20 C60 30 70 40 70 50 C70 65 60 75 50 80 C40 75 30 65 30 50 C30 40 40 30 50 20Z" fill="rgba(232, 180, 184, 0.5)"/>
+                                    <circle cx="50" cy="50" r="8" fill="rgba(212, 175, 55, 0.6)"/>
+                                </svg>
+                            </div>
+                            <div class="absolute bottom-0 left-0 right-0 h-1/3" style="background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);"></div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-24 h-24 rounded-2xl shadow-lg" style="background: linear-gradient(135deg, var(--gold), var(--accent)); animation: float 4s ease-in-out infinite;"></div>
+                        <div class="absolute -top-4 -right-4 w-16 h-16 rounded-full shadow-lg" style="background: linear-gradient(135deg, var(--rose), var(--peach)); animation: float 5s ease-in-out infinite reverse;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--fg);">محصولات ما</h2>
+                <p style="color: var(--muted);">انتخاب از میان بهترین اکسسوری‌های مو</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center gap-2 mb-10 reveal">
+                <button class="tab-btn active" onclick="filterProducts('all', this)">همه محصولات</button>
+                <button class="tab-btn" onclick="filterProducts('newest', this)">جدیدترین</button>
+                <button class="tab-btn" onclick="filterProducts('bestseller', this)">پرفروش‌ترین</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20" style="background: linear-gradient(180deg, var(--cream) 0%, var(--bg) 100%);">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="h-40 rounded-2xl" style="background: linear-gradient(135deg, var(--peach), var(--rose));"></div>
+                        <div class="h-40 rounded-2xl mt-8" style="background: linear-gradient(135deg, var(--rose), var(--cream));"></div>
+                        <div class="h-40 rounded-2xl" style="background: linear-gradient(135deg, var(--cream), var(--peach));"></div>
+                        <div class="h-40 rounded-2xl mt-8" style="background: linear-gradient(135deg, var(--gold), var(--accent)); opacity: 0.5;"></div>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6" style="color: var(--fg);">درباره فروشگاه رز</h2>
+                    <p class="mb-6" style="color: var(--muted); line-height: 1.8;">
+                        فروشگاه رز با سال‌ها تجربه در زمینه تولید و فروش اکسسوری مو، همواره تلاش کرده تا بهترین محصولات را با کیفیت عالی و قیمت مناسب به مشتریان عزیز ارائه دهد.
+                    </p>
+                    <p style="color: var(--muted); line-height: 1.8;">
+                        تمامی محصولات ما از مواد اولیه باکیفیت تهیه شده و با دقت فراوان طراحی و تولید می‌شوند تا رضایت کامل شما را جلب کنند.
+                    </p>
+                    <div class="flex gap-8 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold" style="color: var(--accent-dark);">۵۰۰+</div>
+                            <div style="color: var(--muted);">محصول</div>
+                        </div>
+                        <div class=
